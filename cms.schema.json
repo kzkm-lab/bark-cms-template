@@ -1,0 +1,55 @@
+{
+  "collections": [
+    {
+      "id": "articles",
+      "label": "記事",
+      "type": "content",
+      "format": "mdx",
+      "path": "src/content/articles",
+      "fields": [
+        { "name": "title", "type": "string", "label": "タイトル", "required": true },
+        { "name": "description", "type": "text", "label": "概要", "required": false },
+        { "name": "date", "type": "date", "label": "公開日", "required": true },
+        { "name": "tags", "type": "list", "label": "タグ", "required": false },
+        { "name": "draft", "type": "boolean", "label": "下書き", "required": false }
+      ]
+    },
+    {
+      "id": "navigation",
+      "label": "ナビゲーション",
+      "type": "data",
+      "format": "json",
+      "path": "src/content/data",
+      "fields": [
+        {
+          "name": "items",
+          "type": "list",
+          "label": "メニュー項目",
+          "required": true,
+          "items": {
+            "name": "item",
+            "type": "object",
+            "label": "項目",
+            "required": true,
+            "fields": [
+              { "name": "label", "type": "string", "label": "ラベル", "required": true },
+              { "name": "href", "type": "string", "label": "URL", "required": true }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "siteConfig",
+      "label": "サイト設定",
+      "type": "data",
+      "format": "json",
+      "path": "src/content/data",
+      "fields": [
+        { "name": "siteName", "type": "string", "label": "サイト名", "required": true },
+        { "name": "description", "type": "text", "label": "サイト説明", "required": true },
+        { "name": "url", "type": "url", "label": "サイトURL", "required": false }
+      ]
+    }
+  ]
+}

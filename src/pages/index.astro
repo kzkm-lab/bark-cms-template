@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const articles = (await getCollection("articles"))
+  .filter((a) => !a.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 5);
+---
+
+<BaseLayout>
+  <section class="space-y-10">
+    <div>
+      <h1 class="text-3xl font-bold tracking-tight">最新の記事</h1>
+    </div>
+
+    {articles.length === 0 && (
+      <p class="text-gray-500">まだ記事がありません。</p>
+    )}
+
+    <ul class="space-y-6">
+      {articles.map((article) => (
+        <li>
+          <a href={`/articles/${article.id}`} class="group block space-y-1">
+            <h2 class="text-xl font-semibold group-hover:text-blue-600">
+              {article.data.title}
+            </h2>
+            {article.data.description && (
+              <p class="text-gray-600 text-sm">{article.data.description}</p>
+            )}
+            <time class="text-xs text-gray-400" datetime={article.data.date.toISOString()}>
+              {article.data.date.toLocaleDateString("ja-JP")}
+            </time>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    {articles.length > 0 && (
+      <a href="/articles" class="text-sm text-blue-600 hover:underline">
+        すべての記事を見る →
+      </a>
+    )}
+  </section>
+</BaseLayout>

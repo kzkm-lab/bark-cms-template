@@ -1,0 +1,56 @@
+---
+import { getEntry } from "astro:content";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const siteConfigEntry = await getEntry("siteConfig", "site-config");
+const siteConfig = siteConfigEntry?.data;
+
+const navEntry = await getEntry("navigation", "navigation");
+const navItems = navEntry?.data.items ?? [];
+
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} | ${siteConfig?.siteName ?? ""}` : siteConfig?.siteName ?? "";
+const pageDescription = description ?? siteConfig?.description ?? "";
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+  </head>
+  <body class="min-h-screen bg-white text-gray-900">
+    <header class="border-b border-gray-200">
+      <nav class="mx-auto max-w-3xl px-4 py-4 flex items-center gap-6">
+        <a href="/" class="font-semibold text-gray-900 hover:text-gray-600">
+          {siteConfig?.siteName ?? "My Site"}
+        </a>
+        <ul class="flex gap-4">
+          {navItems.map((item) => (
+            <li>
+              <a href={item.href} class="text-sm text-gray-600 hover:text-gray-900">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <main class="mx-auto max-w-3xl px-4 py-10">
+      <slot />
+    </main>
+
+    <footer class="border-t border-gray-200 mt-16">
+      <div class="mx-auto max-w-3xl px-4 py-6 text-sm text-gray-500">
+        &copy; {new Date().getFullYear()} {siteConfig?.siteName ?? "My Site"}
+      </div>
+    </footer>
+  </body>
+</html>

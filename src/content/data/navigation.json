@@ -1,0 +1,8 @@
+{
+  "navigation": {
+    "items": [
+      { "label": "ホーム", "href": "/" },
+      { "label": "記事", "href": "/articles" }
+    ]
+  }
+}
